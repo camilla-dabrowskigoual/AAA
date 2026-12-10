@@ -1,5 +1,6 @@
-#On importe la bibliothèque psutil
-import psutil
+#On importe la bibliothèque psutil et platform
+import psutil #permet de récupérer les informations sur le ressources et l'activité du système (CPU, RAM...)
+import platform #permet de récupérer les informations d'identification du système (nom de la machine, système d'exploitation, version...)
 
 #Informations sur le processeur
     
@@ -17,3 +18,55 @@ print("Le pourcentage d'utilisation du CPU est de ", utilization_CPU, "%")
 
 
 #Informations sur la mémoire
+
+#RAM utilisée (en octet)
+used_RAM_octet = psutil.virtual_memory().used
+print("La RAM utilisée en octets est de ", used_RAM_octet, "octets")
+
+#RAM utilisée (en GB)
+used_RAM_GB = used_RAM_octet/10**9
+print("La RAM utilisée en GB est de ", used_RAM_GB, "GB")
+
+
+#RAM totale (en octets)
+all_RAM_octet = psutil.virtual_memory().total
+print("La RAM totale en octets est de ", all_RAM_octet, "octets")
+
+#RAM totale (en GB)
+all_RAM_GB = all_RAM_octet/ 10**9
+print("La RAM totale en GB est de ", all_RAM_GB, "GB")
+
+
+#Pourcentage d'utilisation de la RAM 
+utilization_RAM = psutil.virtual_memory().percent
+print("Le pourcentage d'utilisation de la RAM est de ", utilization_RAM, "%")
+
+
+#Informations sytème générales
+
+#Nom de la machine
+name = platform.node()
+print("Le nom de la machine est : ", name)
+
+#Système d'exploitation 
+system = platform.system()
+print("Le sytème d'exploitation est : ", system)
+
+#Système d'exploitation (distribution et version)
+distribution = platform.freedesktop_os_release()["NAME"]
+print("La distribution du système d'exploitation est : ", distribution)
+
+#Système d'exploitation (version)
+version = platform.freedesktop_os_release()["VERSION"]
+print("La version du système d'exploitation est : ", version)
+
+#Heure de démarrage du système
+
+
+
+#Temps écoulé depuis le démarrage (uptime)
+
+#Nombre d'utilisateurs connectés
+
+#Adresse IP principale
+
