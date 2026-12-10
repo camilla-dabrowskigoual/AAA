@@ -1,7 +1,7 @@
 #On importe la bibliothèque psutil et platform
 import psutil #permet de récupérer les informations sur le ressources et l'activité du système (CPU, RAM...)
 import platform #permet de récupérer les informations d'identification du système (nom de la machine, système d'exploitation, version...)
-import datetime 
+import datetime #permet de manipuler des dates et des heures
 
 #Informations sur le processeur
     
@@ -62,17 +62,13 @@ version = platform.freedesktop_os_release()["VERSION"]
 print("La version du système d'exploitation est : ", version)
 
 #Heure de démarrage du système
-boot_time = psutil.boot_time()
-boot_date = datetime.datetime.fromtimestamp(boot_time)
-boot_hour = boot_date.time
+boot_time = psutil.boot_time() #On obtient le nombre de secondes écoulées entre le 01/01/1970 à 00h00 et la date et l'heure exacte de démarrage du système
+boot_date = datetime.datetime.fromtimestamp(boot_time) #On convertit ce temps écoulé en une date et une heure 
+boot_hour = boot_date.time() #On extrait seulement l'heure avec .time()
 print("L'heure de démarrage du système est : ", boot_hour)
 
-
-
-
-
 #Temps écoulé depuis le démarrage (uptime)
-uptime = psutil.
+
 
 #Nombre d'utilisateurs connectés
 
