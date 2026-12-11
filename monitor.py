@@ -3,6 +3,7 @@ import psutil #permet de récupérer les informations sur le ressources et l'act
 import platform #permet de récupérer les informations d'identification du système (nom de la machine, système d'exploitation, version...)
 import datetime #permet de manipuler des dates et des heures
 import socket #permet de récupérer certaines informations réseau
+import os #permet d'interargir avec les dossiers et les fichiers
 
 #Informations sur le processeur
     
@@ -124,6 +125,43 @@ list_top3_RAM = list_RAM[:3]
 print("Le top 3 des processus qui ont leur consommation RAM la plus élevée est : ")
 for j in list_top3_RAM :
     print(j[1], ":", j[0], "%")
+
+
+#Analyse de fichiers
+
+#Analyser un dossier au choix (par exemple /home/votre_utilisateur ou Documents)
+folder = "/home/monitoring/Documents"
+elements = os.scandir(folder)
+for i in elements :
+    if i.is_file() :
+        print(i.name)
+
+#Compter le nombre de fichiers pour ces 4 extensions précises : .txt, .py, .pdf, .jpg 
+folder = "/home/monitoring/Documents"
+elements = os.scandir(folder)
+
+count_txt = 0
+count_py = 0
+count_pdf = 0
+count_jpg = 0
+
+for i in elements :
+    if i.is_file() :
+        print(i.name)
+        if i.name.endswith(".txt"):
+            count_txt = count_txt +1
+        elif i.name.endswith(".py"):
+            count_py = count_py +1
+        elif i.name.endswith(".pdf"):
+            count_pdf = count_pdf +1
+        elif i.name.endswith(".jpg"):
+            count_jpg = count_jpg +1
+print("Le nombre de fichiers pour ces 4 extensions précises : .txt, .py, .pdf, .jpg est : ") 
+print("Pour .txt : ", count_txt, "fichiers")
+print("Pour .py : ", count_py, "fichiers")
+print("Pour .pdf", count_pdf, "fichiers")
+print("Pour .jpg", count_jpg, "fichiers")
+
 
 
 
