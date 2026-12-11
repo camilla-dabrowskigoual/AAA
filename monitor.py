@@ -136,7 +136,7 @@ for i in elements :
     if i.is_file() :
         print(i.name)
 
-#Compter le nombre de fichiers pour ces 4 extensions précises : .txt, .py, .pdf, .jpg 
+#Comptage du nombre de fichiers total et pour chaque extension : .txt, .py, .pdf, .jpg
 folder = "/home/monitoring/Documents"
 elements = os.scandir(folder)
 
@@ -144,10 +144,13 @@ count_txt = 0
 count_py = 0
 count_pdf = 0
 count_jpg = 0
+count_total = 0
 
 for i in elements :
     if i.is_file() :
         print(i.name)
+        count_total = count_total +1
+
         if i.name.endswith(".txt"):
             count_txt = count_txt +1
         elif i.name.endswith(".py"):
@@ -156,12 +159,33 @@ for i in elements :
             count_pdf = count_pdf +1
         elif i.name.endswith(".jpg"):
             count_jpg = count_jpg +1
+
 print("Le nombre de fichiers pour ces 4 extensions précises : .txt, .py, .pdf, .jpg est : ") 
 print("Pour .txt : ", count_txt, "fichiers")
 print("Pour .py : ", count_py, "fichiers")
 print("Pour .pdf", count_pdf, "fichiers")
 print("Pour .jpg", count_jpg, "fichiers")
+print("Le nombre de fichiers total est : ", count_total)
+
+#Calculer le pourcentage que représente chaque type de fichier par rapport au total
+
+if count_total > 0 :
+
+    percent_txt = (count_txt/count_total)*100
+    percent_py = (count_py/count_total)*100
+    percent_pdf = (count_pdf/count_total)*100
+    percent_jpg = (count_jpg/count_total)*100
+
+    print("Le pourcentage que représente les fichiers de type .txt par rapport au total est de : ", percent_txt, "%")
+    print("Le pourcentage que représente les fichiers de type .py par rapport au total est de : ", percent_py, "%")
+    print("Le pourcentage que représente les fichiers de type .pdf par rapport au total est de : ", percent_pdf, "%")
+    print("Le pourcentage que représente les fichiers de type .jpg par rapport au total est de : ", percent_jpg, "%")
+
+else :
+    print("Le dossier ne contient aucun fichier")
 
 
+
+#POUR ALLER PLUS LOIN
 
 
