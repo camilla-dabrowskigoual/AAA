@@ -188,4 +188,34 @@ else :
 
 #POUR ALLER PLUS LOIN
 
+#Analyse système avancée
 
+#Charge système moyenne (load average load1, load5, load15) 
+#charge moyenne = nombre moyen de tâches en cours d'execution ou en attente de certaines ressources
+load_average = psutil.getloadavg() #fonction getloadavg() renvoie un tuple de 3 valeurs (load1, load5, load15)
+load1 = load_average[0]
+load5 = load_average[1]
+load15 = load_average[2]
+
+print("La charge système moyenne sur la dernière minute load1 est de : ", load1)
+print("La charge système moyenne sur les 5 dernières minutes load5 est de : ", load5)
+print("La charge système moyenne sur les 15 dernières minutes load15 est de : ", load15)
+
+#Nombre de coeurs, % utilisés de chaque coeur/thread
+
+#Nombre de coeurs physiques et logiques
+physical_cores = psutil.cpu_count(logical=False) #nombre de coeurs physiques
+logical_cores = psutil.cpu_count(logical=True) #nombre de coeurs logiques
+
+print("Le nombre de coeurs physiques est : ", physical_cores)
+print("Le nombre de coeurs logiques est :" logical_cores)
+
+#Pourcentage d'utilisation de chaque coeur logique (thread)
+percent_logical_core = psutil.cpu_percent(interval=2, percpu=True)
+
+print("Pourcentage d'utilisation des coeurs logiques", percent_logical_core)
+
+
+#Analyse système approfondie
+
+#Parcourir récursivement tous les sous-dossiers du répertoire choisi
