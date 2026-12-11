@@ -112,8 +112,18 @@ list_CPU.sort(reverse=True)
 list_top3_CPU = list_CPU[:3]
 
 print("Le top 3 des processus qui ont leur consommation CPU la plus élevée est : ")
-for i in list_top3_CPU :
-    print(i[1], ":", i[0], "%")
+for j in list_top3_CPU :
+    print(j[1], ":", j[0], "%")
+
+#Top 3 des processus qui ont leur consommation RAM la plus élevée (%)
+list_RAM = []
+for i in psutil.process_iter():
+    list_RAM.append((i.memory_percent(), i.name()))
+list_RAM.sort(reverse=True)
+list_top3_RAM = list_RAM[:3]
+print("Le top 3 des processus qui ont leur consommation RAM la plus élevée est : ")
+for j in list_top3_RAM :
+    print(j[1], ":", j[0], "%")
 
 
 
