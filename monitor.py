@@ -2,6 +2,7 @@
 import psutil #permet de récupérer les informations sur le ressources et l'activité du système (CPU, RAM...)
 import platform #permet de récupérer les informations d'identification du système (nom de la machine, système d'exploitation, version...)
 import datetime #permet de manipuler des dates et des heures
+import socket #permet de récupérer certaines informations réseau
 
 #Informations sur le processeur
     
@@ -68,9 +69,20 @@ boot_hour = boot_date.time() #On extrait seulement l'heure avec .time()
 print("L'heure de démarrage du système est : ", boot_hour)
 
 #Temps écoulé depuis le démarrage (uptime)
-
+current_date = datetime.datetime.now()
+uptime = current_date - boot_date
+print("Le temps écoulé depuis le démarrage est de : ")
 
 #Nombre d'utilisateurs connectés
+users_name = psutil.users() #Affiche la liste des utilisateurs connectés
+number_users_connected = len(users_name)
+print("Le nombre d'utilisateurs connectés est : ", number_users_connected)
 
 #Adresse IP principale
+connection = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+connection.connect(("8.8.8.8", 80))
+main_adress_IP = connection.getsockname()[0]
+connection.close()
+print("L'adresse IP principale est : ", main_adress_IP)
+
 
