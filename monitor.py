@@ -79,10 +79,41 @@ number_users_connected = len(users_name)
 print("Le nombre d'utilisateurs connectés est : ", number_users_connected)
 
 #Adresse IP principale
-connection = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-connection.connect(("8.8.8.8", 80))
-main_adress_IP = connection.getsockname()[0]
-connection.close()
+
+#création d'un socket (permet de communiquer sur un réseau) : 
+# AF_INET permet d'indiquer que nous voulons utiliser des adresse IP de type IPv4, 
+# SOCK_DGRAM permet d'utiliser le protocole UDP qui permet de ne pas établir une réelle connexion avec le destinataire (ici Google)
+connection = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) 
+connection.connect(("8.8.8.8", 80)) #on indique une destination de connexion à notre socket : serveur de Google adresse IP 8.8.8.8, port 80
+main_adress_IP = connection.getsockname()[0] #on récupère notre adresse IP qui est le 1er élèment [0] du tuple que nous renvoie getsockname()
+connection.close() #on ferme le socket
 print("L'adresse IP principale est : ", main_adress_IP)
+
+
+#Informations sur les processus
+
+#Liste des processus en cours avec leur consommation CPU (%)
+for i in psutil.process_iter() :
+    print("La consommation CPU du processus ", i.name(), "est de ", i.cpu_percent(interval=0.1), "%")
+
+#Liste des processus en cours avec leur consommation RAM (%)
+for i in psutil.process_iter() :
+    print(" La consommation RAM du processus ", i.name(), "est de ", i.memory_percent(), "%")
+
+#Top 3 des processus les plus gourmands en ressources
+
+# Top 3 des processus qui ont leur consommation CPU la plus élevée (%)
+list_CPU =[]
+
+for i in psutil.process_iter() :
+    list_CPU.append((i.cpu_percent(interval=0.1), i.name()))
+
+list_CPU.sort(reverse=True)
+list_top3_CPU = list_CPU[:3]
+
+print("Le top 3 des processus qui ont leur consommation CPU la plus élevée est : ")
+for i in list_top3_CPU :
+    print(i[1], ":", i[0], "%")
+
 
 
