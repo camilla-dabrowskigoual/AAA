@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon site</title>
+    <link rel="stylesheet" href="template.css">
+</head>
+<header>
+        <h2 class="t1">Challenge triple A</h2>
+        <!-- <p class="timestamp">Généré le : <strong>{{ timestamp }}</strong></p> -->
+    </header>
+<body>
+    <main class="main">
+        <a href="index.html" class="lien">retour</a>
+        <div class="sec1">
+        <section class="soussection1">
+            <strong><h2 class="titre1">Section Système</h2></strong>
+            <div class="blanc1">
+            <p class="p1">{{Machine name:}}</p>
+            <p class="p1">{{Operating system:}}</p>
+            <p class="p1">{{Uptime:}}</p>
+            <p class="p1">{{Number of users:}}</p>
+            </div>
+        </section>
+        <section class="soussection2">
+            <strong><h2 class="titre1">Section CPU</h2></strong>
+            <p class="p1">{{Number of cores:}}</p>
+            <p class="p1">{{Frequency:}}</p>
+            <p class="p1">{{Usage percentage:}}</p>    
+                
+            
+        </section>
+        <section class="soussection3">
+            <strong><h2 class="titre1">Section Mémoire</h2></strong>
+            <p class="p1">{{Total ram:}} </p>
+            <p class="p1">{{Used ram:}}</p>
+        </section>
+        </div>
+        <div class="sec2">
+        <section>
+        <strong><h2 class="titre1">Section Reseau</h2></strong>
+        <p class="p1">
+            {{Primary IP address:}}
+        </p>
+        </section>
+        <section>
+            <strong><h2 class="titre1">Section Processus</h2></strong>
+            <p class="p1">{{Top 3 most 
+                <br>resource-intensive 
+                <br>processes:}}</p>
+        </section>
+        <section>
+            <strong><h2 class="titre1">Section Fichiers</h2></strong>
+            <p class="p1">{{Statistics on the 
+                <br>Types of files analyzed:}}</p>
+        </section>
+        </div>
+    </main>
+    <footer class="footer">
+        <time datetime="2026-12-09T16:54:00" class="time">derniere generation : 9 décembre 2026 à 16:54</time>
+    </footer>
+</body>
+</html>
