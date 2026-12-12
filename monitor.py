@@ -4,6 +4,7 @@ import platform #permet de récupérer les informations d'identification du syst
 import datetime #permet de manipuler des dates et des heures
 import socket #permet de récupérer certaines informations réseau
 import os #permet d'interargir avec les dossiers et les fichiers
+import pathlib #permet de manipuler les chemins des dossiers et fichiers
 
 #Informations sur le processeur
     
@@ -219,3 +220,11 @@ print("Pourcentage d'utilisation des coeurs logiques", percent_logical_core)
 #Analyse système approfondie
 
 #Parcourir récursivement tous les sous-dossiers du répertoire choisi
+
+folder = pathlib.Path("/home/monitoring/Documents") #Path permet de transformer le chemin du dossier qui est une chaîne de caractères en un objet manipulable
+subfolders = list(folder.rglob("*/")) 
+#.rglob("*/") parcours récursivement (r) tous les sous-dossiers de folder
+#list() car sinon on a juste un générateur engendré par rglob()
+print("Les sous-dossiers du répertoire choisi sont : ", subfolders)
+
+#Analyser plus d'extensions de fichiers (10+)
