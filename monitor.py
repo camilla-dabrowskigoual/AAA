@@ -228,3 +228,118 @@ subfolders = list(folder.rglob("*/"))
 print("Les sous-dossiers du répertoire choisi sont : ", subfolders)
 
 #Analyser plus d'extensions de fichiers (10+)
+
+folder = pathlib.Path("/home/monitoring/Documents")
+elements = folder.rglob("*") #On analyse en profondeur folder de manière récursive avec rglob() et tous les fichiers et dossiers avec "*"
+
+count_jpg = 0
+count_pdf=0
+count_py=0
+count_txt=0
+count_js = 0
+count_mp3 =0
+count_mp4 =0
+count_docx = 0
+count_html = 0
+count_css = 0
+count_png = 0
+count_xlsx = 0
+
+for i in elements :
+    if i.is_file():
+        if i.name.endswith(".jpg"):
+            count_jpg += 1
+        if i.name.endswith(".pdf"):
+            count_pdf += 1
+        if i.name.endswith(".py"):
+            count_py +=1
+        if i.name.endswith(".txt"):
+            count_txt +=1
+        if i.name.endswith(".js"):
+            count_js +=1
+        if i.name.endswith(".mp3"):
+            count_mp3 +=1
+        if i.name.endswith(".mp4"):
+            count_mp4 +=1
+        if i.name.endswith(".docx"):
+            count_docx +=1
+        if i.name.endswith(".html"):
+            count_html +=1
+        if i.name.endswith(".css"):
+            count_css += 1
+        if i.name.endswith(".png"):
+            count_png += 1
+        if i.name.endswith(".xlsx"):
+            count_xlsx +=1
+print("Pour .jpg : ", count_jpg, "fichiers")
+print("Pour .pdf : ", count_pdf, "fichiers")
+print("Pour .py : ", count_py, "fichiers")
+print("Pour .txt : ", count_txt, "fichiers")
+print("Pour .js : ", count_js, "fichiers")
+print("Pour .mp3 : ", count_mp3, "fichiers")
+print("Pour .mp4 : ", count_mp4, "fichiers")
+print("Pour .docx : ", count_docx, "fichiers")
+print("Pour .html : ", count_html, "fichiers")
+print("Pour .css : ", count_css, "fichiers")
+print("Pour .png : ", count_png, "fichiers")
+print("Pour .xlsx : ", count_xlsx, "fichiers")
+
+#Calculer l'espace disque occupé par type de fichier
+
+folder = pathlib.Path("/home/monitoring/Documents")
+elements = folder.rglob("*")
+
+size_jpg = 0
+size_pdf = 0
+size_py = 0
+size_txt = 0
+size_js = 0
+size_mp3 = 0
+size_mp4 = 0
+size_docx = 0
+size_html =0
+size_css = 0
+size_png = 0
+size_xlsx = 0
+
+for i in elements :
+    if i.is_file() :
+        if i.name.endswith(".jpg"):
+            size_jpg = size_jpg + i.stat().st_size
+            #stat() fait partie de pathlib.Path et permet d'obtenir des infos sur un fichier
+            #st_size permet de connaître la taille du fichier en octets
+        if i.name.endswith(".pdf"):
+            size_pdf = size_pdf + i.stat().st_size
+        if i.name.endswith(".py"):
+            size_py = size_py + i.stat().st_size
+        if i.name.endswith(".txt"):
+            size_txt = size_txt + i.stat().st_size
+        if i.name.endswith(".js"):
+            size_js = size_js + i.stat().st_size
+        if i.name.endswith(".mp3"):
+            size_mp3 = size_mp3 + i.stat().st_size
+        if i.name.endswith(".mp4"):
+            size_mp4 = size_mp4 + i.stat().st_size
+        if i.name.endswith(".docx"):
+            size_docx = size_docx + i.stat().st_size
+        if i.name.endswith(".html"):
+            size_html = size_html + i.stat().st_size
+        if i.name.endswith(".css"):
+            size_css = size_css + i.stat().st_size
+        if i.name.endswith(".png"):
+            size_png = size_png + i.stat().st_size
+        if i.name.endswith(".xlsx"):
+            size_xlsx = size_xlsx + i.stat().st_size
+
+print("La taille totale des fichiers de type .jpg est de : ", size_jpg/10**9, "GB")
+print("La taille totale des fichiers de type .pdf est de : ", size_pdf/10**9, "GB")
+print("La taille totale des fichiers de type .py est de : ", size_py/10**9, "GB")
+print("La taille totale des fichiers de type .txt est de : ", size_txt/10**9, "GB")
+print("La taille totale des fichiers de type .js est de : ", size_js/10**9, "GB")
+print("La taille totale des fichiers de type .mp3 est de : ", size_mp3/10**9, "GB")
+print("La taille totale des fichiers de type .mp4 est de : ", size_mp4/10**9, "GB")
+print("La taille totale des fichiers de type .docx est de : ", size_docx/10**9, "GB")
+print("La taille totale des fichiers de type .html est de : ", size_html/10**9, "GB")
+print("La taille totale des fichiers de type .css est de : ", size_css/10**9, "GB")
+print("La taille totale des fichiers de type .png est de : ", size_png/10**9, "GB")
+print("La taille totale des fichiers de type .xlsx est de : ", size_xlsx/10**9, "GB")    
