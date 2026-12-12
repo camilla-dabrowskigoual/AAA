@@ -343,3 +343,22 @@ print("La taille totale des fichiers de type .html est de : ", size_html/10**9, 
 print("La taille totale des fichiers de type .css est de : ", size_css/10**9, "GB")
 print("La taille totale des fichiers de type .png est de : ", size_png/10**9, "GB")
 print("La taille totale des fichiers de type .xlsx est de : ", size_xlsx/10**9, "GB")    
+
+#Identifier les fichiers les plus volumineux
+
+folder = pathlib.Path("/home/monitoring/Documents")
+elements = folder.rglob("*")
+
+list_size = []
+
+
+for i in elements :
+    if i.is_file() :
+        list_size.append((i.stat().st_size , str(i))) #str(i) permet d'indiquer le chemin de chaque fichier
+
+list_size.sort(reverse=True) #on trie la liste dans l'ordre décroissant de la plus grande taille à la plus petite taille
+top3_list_size = list_size[:3]
+
+print("Le top 3 des fichiers les plus volumineux est : ")
+for j in top3_list_size :
+    print(j[1], ":", j[0]/10**9, "GB")
