@@ -1,0 +1,243 @@
+<!-- Indique que le document utilise HTML5 -->
+<!DOCTYPE html>
+
+<!-- Indique que la langue de la page est le français -->
+<html lang="fr">
+
+<!-- En-tête contenant les paramètres de la page -->
+<head>
+
+    <!-- Permet d'afficher correctement les accents -->
+    <meta charset="UTF-8">
+
+    <!-- Permet d'adapter la page à la taille de l'écran -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Permet d'actualiser la page HTML toutes les 30 secondes -->
+    <meta http-equiv="refresh" content="30">
+
+    <!-- Titre affiché dans l'onglet du navigateur -->
+    <title>Information Ubuntu</title>
+
+    <!-- Permet de relier le fichier HTML au fichier CSS -->
+    <link rel="stylesheet" href="template.css">
+
+</head>
+
+
+<!-- Contenu visible de la page -->
+<body>
+
+    <!-- En-tête de la page -->
+    <header>
+
+        <!-- Titre principal de la page -->
+        <h1>Challenge Triple A - Monitoring système</h1>
+
+        <!-- Date et heure de génération du rapport -->
+        <p>Date et heure de génération : 2026-12-13 15:16:40.115803</p>
+
+    </header>
+
+
+    <!-- Contenu principal de la page -->
+    <main>
+
+        <!-- Les doubles accolades contiennent les variables
+             qui seront remplacées par le programme Python -->
+
+
+        <!-- Section contenant les informations du système -->
+        <section>
+
+            <!-- Titre de la section -->
+            <h2>Système</h2>
+
+            <!-- La balise p permet de créer un paragraphe -->
+            <p>Nom de la machine : triple-a</p>
+            <p>Système d'exploitation : Ubuntu 24.04.5 LTS (Noble Numbat)</p>
+            <p>Uptime : 0:19:38.015410</p>
+            <p>Nombre d'utilisateurs connectés : 2</p>
+
+        </section>
+
+
+        <!-- Section contenant les informations du processeur -->
+        <section>
+
+            <h2>CPU</h2>
+
+            <p>Nombre de cœurs : 2</p>
+            <p>Fréquence actuelle : 2295.688 MHz</p>
+            <p>Pourcentage d'utilisation : 1.3 %</p>
+
+        </section>
+
+
+        <!-- Section contenant les informations de la mémoire RAM -->
+        <section>
+
+            <h2>Mémoire</h2>
+
+            <p>RAM totale : 4.0510464 GB</p>
+            <p>RAM utilisée : 1.367465984 GB</p>
+            <p>Pourcentage d'utilisation : 33.8 %</p>
+
+            <!-- Barre de progression de l'utilisation de la RAM -->
+            <!-- value correspond au pourcentage actuel -->
+            <!-- max correspond à la valeur maximale de 100 -->
+            <progress value="33.8" max="100"></progress>
+
+        </section>
+
+
+        <!-- Section contenant les informations du réseau -->
+        <section>
+
+            <h2>Réseau</h2>
+
+            <p>Adresse IP principale : 192.168.227.131</p>
+
+        </section>
+
+
+        <!-- Section contenant les informations des processus -->
+        <section>
+
+            <h2>Processus</h2>
+
+            <!-- Sous-titre du classement CPU -->
+            <h3>Top 3 des processus CPU</h3>
+
+            <!-- La balise table permet de créer un tableau -->
+            <table>
+
+                <!-- La balise tr permet de créer une ligne -->
+                <!-- La balise th permet de créer une cellule de titre -->
+                <tr>
+                    <th>Nom du processus</th>
+                    <th>Utilisation CPU (%)</th>
+                </tr>
+
+                <!-- La balise td permet de créer une cellule de données -->
+
+                <!-- Premier processus du classement CPU -->
+                <tr>
+                    <td>xdg-permission-store</td>
+                    <td>0.0</td>
+                </tr>
+
+                <!-- Deuxième processus du classement CPU -->
+                <tr>
+                    <td>xdg-document-portal</td>
+                    <td>0.0</td>
+                </tr>
+
+                <!-- Troisième processus du classement CPU -->
+                <tr>
+                    <td>xdg-desktop-portal-gtk</td>
+                    <td>0.0</td>
+                </tr>
+
+            </table>
+
+
+            <!-- Sous-titre du classement RAM -->
+            <h3>Top 3 des processus RAM</h3>
+
+            <!-- Tableau des trois processus consommant le plus de RAM -->
+            <table>
+
+                <!-- Titres des colonnes -->
+                <tr>
+                    <th>Nom du processus</th>
+                    <th>Utilisation RAM (%)</th>
+                </tr>
+
+                <!-- Premier processus du classement RAM -->
+                <tr>
+                    <td>gnome-shell</td>
+                    <td>6.914284269861732</td>
+                </tr>
+
+                <!-- Deuxième processus du classement RAM -->
+                <tr>
+                    <td>Xwayland</td>
+                    <td>2.3705164176840827</td>
+                </tr>
+
+                <!-- Troisième processus du classement RAM -->
+                <tr>
+                    <td>mutter-x11-frames</td>
+                    <td>2.3333080559136525</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+        <!-- Section contenant les statistiques des fichiers -->
+        <section>
+
+            <h2>Fichiers</h2>
+
+            <!-- Affichage du nombre total de fichiers du dossier -->
+            <p>Nombre total de fichiers : 6</p>
+
+            <!-- Tableau des statistiques par extension -->
+            <table>
+
+                <!-- Titres des colonnes -->
+                <tr>
+                    <th>Extension</th>
+                    <th>Nombre de fichiers</th>
+                    <th>Pourcentage (%)</th>
+                </tr>
+
+                <!-- Nombre et pourcentage des fichiers texte -->
+                <tr>
+                    <td>.txt</td>
+                    <td>2</td>
+                    <td>33.33333333333333</td>
+                </tr>
+
+                <!-- Nombre et pourcentage des fichiers Python -->
+                <tr>
+                    <td>.py</td>
+                    <td>1</td>
+                    <td>16.666666666666664</td>
+                </tr>
+
+                <!-- Nombre et pourcentage des fichiers PDF -->
+                <tr>
+                    <td>.pdf</td>
+                    <td>1</td>
+                    <td>16.666666666666664</td>
+                </tr>
+
+                <!-- Nombre et pourcentage des fichiers JPG -->
+                <tr>
+                    <td>.jpg</td>
+                    <td>1</td>
+                    <td>16.666666666666664</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+    </main>
+
+
+    <!-- Pied de page contenant les informations de génération -->
+    <footer>
+
+        <p>Rapport généré par monitor.py</p>
+        <p>Date et heure de génération : 2026-12-13 15:16:40.115803</p>
+
+    </footer>
+
+</body>
+
+</html>
