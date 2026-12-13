@@ -95,12 +95,20 @@ print("L'adresse IP principale est : ", main_adress_IP)
 #Informations sur les processus
 
 #Liste des processus en cours avec leur consommation CPU (%)
-for i in psutil.process_iter() :
-    print("La consommation CPU du processus ", i.name(), "est de ", i.cpu_percent(interval=0.1), "%")
+for i in psutil.process_iter():
+    try:
+        print("La consommation CPU du processus ", i.name(), "est de ", i.cpu_percent(interval=0.1), "%")
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        continue
+# Si un processus disparaît ou si son accès est refusé,
+# on passe au processus suivant sans arrêter le programme.
 
 #Liste des processus en cours avec leur consommation RAM (%)
-for i in psutil.process_iter() :
-    print(" La consommation RAM du processus ", i.name(), "est de ", i.memory_percent(), "%")
+for i in psutil.process_iter():
+    try:
+        print("La consommation RAM du processus ", i.name(), "est de ", i.memory_percent(), "%")
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        continue
 
 #Top 3 des processus les plus gourmands en ressources
 
@@ -123,7 +131,11 @@ for j in list_top3_CPU :
 #Top 3 des processus qui ont leur consommation RAM la plus élevée (%)
 list_RAM = []
 for i in psutil.process_iter():
-    list_RAM.append((i.memory_percent(), i.name()))
+    try:
+        list_RAM.append((i.memory_percent(), i.name()))
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        continue
+
 list_RAM.sort(reverse=True)
 list_top3_RAM = list_RAM[:3]
 print("Le top 3 des processus qui ont leur consommation RAM la plus élevée est : ")
