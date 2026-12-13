@@ -73,7 +73,7 @@ print("L'heure de démarrage du système est : ", boot_hour)
 #Temps écoulé depuis le démarrage (uptime)
 current_date = datetime.datetime.now()
 uptime = current_date - boot_date
-print("Le temps écoulé depuis le démarrage est de : ")
+print("Le temps écoulé depuis le démarrage est de : ", uptime)
 
 #Nombre d'utilisateurs connectés
 users_name = psutil.users() #Affiche la liste des utilisateurs connectés
@@ -105,10 +105,13 @@ for i in psutil.process_iter() :
 #Top 3 des processus les plus gourmands en ressources
 
 # Top 3 des processus qui ont leur consommation CPU la plus élevée (%)
-list_CPU =[]
+list_CPU = []
 
-for i in psutil.process_iter() :
-    list_CPU.append((i.cpu_percent(interval=0.1), i.name()))
+for i in psutil.process_iter():
+    try:
+        list_CPU.append((i.cpu_percent(interval=0.1), i.name()))
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        continue
 
 list_CPU.sort(reverse=True)
 list_top3_CPU = list_CPU[:3]
@@ -149,7 +152,6 @@ count_total = 0
 
 for i in elements :
     if i.is_file() :
-        print(i.name)
         count_total = count_total +1
 
         if i.name.endswith(".txt"):
@@ -209,7 +211,7 @@ physical_cores = psutil.cpu_count(logical=False) #nombre de coeurs physiques
 logical_cores = psutil.cpu_count(logical=True) #nombre de coeurs logiques
 
 print("Le nombre de coeurs physiques est : ", physical_cores)
-print("Le nombre de coeurs logiques est :" logical_cores)
+print("Le nombre de coeurs logiques est :", logical_cores)
 
 #Pourcentage d'utilisation de chaque coeur logique (thread)
 percent_logical_core = psutil.cpu_percent(interval=2, percpu=True)
