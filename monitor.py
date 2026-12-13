@@ -197,8 +197,17 @@ if count_total > 0 :
     print("Le pourcentage que représente les fichiers de type .jpg par rapport au total est de : ", percent_jpg, "%")
 
 else :
+    percent_txt = 0
+    percent_py = 0
+    percent_pdf = 0
+    percent_jpg = 0
     print("Le dossier ne contient aucun fichier")
 
+
+basic_count_txt = count_txt
+basic_count_py = count_py
+basic_count_pdf = count_pdf
+basic_count_jpg = count_jpg
 
 
 #POUR ALLER PLUS LOIN
@@ -376,3 +385,92 @@ top3_list_size = list_size[:3]
 print("Le top 3 des fichiers les plus volumineux est : ")
 for j in top3_list_size :
     print(j[1], ":", j[0]/10**9, "GB")
+
+
+
+
+# Remplacement des processus CPU
+
+html = html.replace("{{ cpu_process_1 }}", list_top3_CPU[0][1])
+html = html.replace("{{ cpu_usage_1 }}", str(list_top3_CPU[0][0]))
+
+html = html.replace("{{ cpu_process_2 }}", list_top3_CPU[1][1])
+html = html.replace("{{ cpu_usage_2 }}", str(list_top3_CPU[1][0]))
+
+html = html.replace("{{ cpu_process_3 }}", list_top3_CPU[2][1])
+html = html.replace("{{ cpu_usage_3 }}", str(list_top3_CPU[2][0]))
+
+
+# Remplacement des processus RAM
+
+html = html.replace("{{ ram_process_1 }}", list_top3_RAM[0][1])
+html = html.replace("{{ ram_usage_1 }}", str(list_top3_RAM[0][0]))
+
+html = html.replace("{{ ram_process_2 }}", list_top3_RAM[1][1])
+html = html.replace("{{ ram_usage_2 }}", str(list_top3_RAM[1][0]))
+
+html = html.replace("{{ ram_process_3 }}", list_top3_RAM[2][1])
+html = html.replace("{{ ram_usage_3 }}", str(list_top3_RAM[2][0]))
+
+
+# Remplacement des statistiques des fichiers
+
+html = html.replace("{{ total_files }}", str(count_total))
+
+html = html.replace("{{ txt_count }}", str(basic_count_txt))
+html = html.replace("{{ txt_percent }}", str(percent_txt))
+
+html = html.replace("{{ py_count }}", str(basic_count_py))
+html = html.replace("{{ py_percent }}", str(percent_py))
+
+html = html.replace("{{ pdf_count }}", str(basic_count_pdf))
+html = html.replace("{{ pdf_percent }}", str(percent_pdf))
+
+html = html.replace("{{ jpg_count }}", str(basic_count_jpg))
+html = html.replace("{{ jpg_percent }}", str(percent_jpg))
+
+
+# Création du fichier index.html
+
+with open("index.html", "w", encoding="utf-8") as file:
+    file.write(html)
+
+print("Le rapport index.html a été généré.")
+
+
+# Remplacement des variables du système
+
+html = html.replace("{{ machine_name }}", name)
+html = html.replace("{{ operating_system }}", distribution + " " + version)
+html = html.replace("{{ uptime }}", str(uptime))
+html = html.replace("{{ connected_users }}", str(number_users_connected))
+
+
+# Remplacement des variables du CPU
+
+html = html.replace("{{ cpu_cores }}", str(number_hearts_CPU))
+html = html.replace("{{ cpu_frequency }}", str(frequence_CPU))
+html = html.replace("{{ cpu_usage }}", str(utilization_CPU))
+
+
+# Remplacement des variables de la RAM
+
+html = html.replace("{{ total_ram }}", str(all_RAM_GB))
+html = html.replace("{{ used_ram }}", str(used_RAM_GB))
+html = html.replace("{{ ram_usage }}", str(utilization_RAM))
+
+
+# Remplacement de l'adresse IP
+
+html = html.replace("{{ main_ip_address }}", main_adress_IP)
+
+
+# Date et heure de génération
+
+html = html.replace("{{ timestamp }}", str(datetime.datetime.now()))
+
+
+# Création du fichier index.html
+
+with open("index.html", "w", encoding="utf-8") as file:
+    file.write(html)

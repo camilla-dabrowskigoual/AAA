@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="30"> #permet d'actualiser la page HTML toutes les 30s
+    <title>Information Ubuntu</title>
+    <link rel="stylesheet" href="template.css">
+</head>
+
+
+
+
+
+
+<body>
+
+    <header>
+        <h1>Challenge Triple A - Monitoring système</h1>
+        <p>Date et heure de génération : {{ timestamp }}</p>
+    </header>
+
+
+
+
+
+
+    <main>
+
+        <section>
+            <h2>Système</h2>
+            <p>Nom de la machine : {{ machine_name }}</p>
+            <p>Système d'exploitation : {{ operating_system }}</p>
+            <p>Uptime : {{ uptime }}</p>
+            <p>Nombre d'utilisateurs connectés : {{ connected_users }}</p>
+        </section>
+
+        <section>
+            <h2>CPU</h2>
+            <p>Nombre de cœurs : {{ cpu_cores }}</p>
+            <p>Fréquence actuelle : {{ cpu_frequency }} MHz</p>
+            <p>Pourcentage d'utilisation : {{ cpu_usage }} %</p>
+        </section>
+
+        <section>
+            <h2>Mémoire</h2>
+            <p>RAM totale : {{ total_ram }} GB</p>
+            <p>RAM utilisée : {{ used_ram }} GB</p>
+            <p>Pourcentage d'utilisation : {{ ram_usage }} %</p>
+            <progress value="{{ ram_usage }}" max="100"></progress>
+        </section>
+
+        <section>
+            <h2>Réseau</h2>
+            <p>Adresse IP principale : {{ main_ip_address }}</p>
+        </section>
+
+        <section>
+
+            <h2>Processus</h2>
+
+            <h3>Top 3 des processus CPU</h3>
+
+            <table>
+
+                <tr> # balise tr permet d'ajouter une ligne
+                    <th>Nom du processus</th> # balise th permet de mettre de mettre des titres en gras
+                    <th>Utilisation CPU (%)</th>
+                </tr>
+
+                <tr>
+                    <td>{{ cpu_process_1 }}</td> # balise td permet d'ajouter des infos dans des cases
+                    <td>{{ cpu_usage_1 }}</td>
+                </tr>
+
+                <tr>
+                    <td>{{ cpu_process_2 }}</td>
+                    <td>{{ cpu_usage_2 }}</td>
+                </tr>
+
+                <tr>
+                    <td>{{ cpu_process_3 }}</td>
+                    <td>{{ cpu_usage_3 }}</td>
+                </tr>
+
+            </table>
+
+
+
+            <h3>Top 3 des processus RAM</h3>
+
+            <table>
+                <tr>
+                    <th>Nom du processus</th>
+                    <th>Utilisation RAM (%)</th>
+                </tr>
+                <tr>
+                    <td>{{ ram_process_1 }}</td>
+                    <td>{{ ram_usage_1 }}</td>
+                </tr>
+                <tr>
+                    <td>{{ ram_process_2 }}</td>
+                    <td>{{ ram_usage_2 }}</td>
+                </tr>
+                <tr>
+                    <td>{{ ram_process_3 }}</td>
+                    <td>{{ ram_usage_3 }}</td>
+                </tr>
+            </table>
+
+        </section>
+
+
+        <section>
+
+            <h2>Fichiers</h2>
+
+            <p>Nombre total de fichiers : {{ total_files }}</p>
+
+            <table>
+
+                <tr>
+                    <th>Extension</th>
+                    <th>Nombre de fichiers</th>
+                    <th>Pourcentage (%)</th>
+                </tr>
+
+                <tr>
+                    <td>.txt</td>
+                    <td>{{ txt_count }}</td>
+                    <td>{{ txt_percent }}</td>
+                </tr>
+
+                <tr>
+                    <td>.py</td>
+                    <td>{{ py_count }}</td>
+                    <td>{{ py_percent }}</td>
+                </tr>
+
+                <tr>
+                    <td>.pdf</td>
+                    <td>{{ pdf_count }}</td>
+                    <td>{{ pdf_percent }}</td>
+                </tr>
+
+                <tr>
+                    <td>.jpg</td>
+                    <td>{{ jpg_count }}</td>
+                    <td>{{ jpg_percent }}</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+
+
+
+
+    </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </main>
+
+
+
+
+    <footer>
+        <p>Rapport généré par monitor.py</p>
+        <p>Date et heure de génération : {{ timestamp }}</p>
+    </footer>
+
+
+</body>
+
+
+
+
+
+
+
+</html>
