@@ -1,0 +1,13 @@
+# Environnement virtuel Python
+venv/
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Configuration de VS Code
+.vscode/
+
+# Anciennes versions du programme
+monitor_old.py
+monitor_backup.py
