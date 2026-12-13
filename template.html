@@ -1,84 +1,139 @@
+<!-- Indique que le document utilise HTML5 -->
 <!DOCTYPE html>
+
+<!-- Indique que la langue de la page est le français -->
 <html lang="fr">
 
+<!-- En-tête contenant les paramètres de la page -->
 <head>
+
+    <!-- Permet d'afficher correctement les accents -->
     <meta charset="UTF-8">
+
+    <!-- Permet d'adapter la page à la taille de l'écran -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="30"> #permet d'actualiser la page HTML toutes les 30s
+
+    <!-- Permet d'actualiser la page HTML toutes les 30 secondes -->
+    <meta http-equiv="refresh" content="30">
+
+    <!-- Titre affiché dans l'onglet du navigateur -->
     <title>Information Ubuntu</title>
+
+    <!-- Permet de relier le fichier HTML au fichier CSS -->
     <link rel="stylesheet" href="template.css">
+
 </head>
 
 
-
-
-
-
+<!-- Contenu visible de la page -->
 <body>
 
+    <!-- En-tête de la page -->
     <header>
+
+        <!-- Titre principal de la page -->
         <h1>Challenge Triple A - Monitoring système</h1>
+
+        <!-- Date et heure de génération du rapport -->
         <p>Date et heure de génération : {{ timestamp }}</p>
+
     </header>
 
 
-
-
-
-
+    <!-- Contenu principal de la page -->
     <main>
 
+        <!-- Les doubles accolades contiennent les variables
+             qui seront remplacées par le programme Python -->
+
+
+        <!-- Section contenant les informations du système -->
         <section>
+
+            <!-- Titre de la section -->
             <h2>Système</h2>
+
+            <!-- La balise p permet de créer un paragraphe -->
             <p>Nom de la machine : {{ machine_name }}</p>
             <p>Système d'exploitation : {{ operating_system }}</p>
             <p>Uptime : {{ uptime }}</p>
             <p>Nombre d'utilisateurs connectés : {{ connected_users }}</p>
+
         </section>
 
+
+        <!-- Section contenant les informations du processeur -->
         <section>
+
             <h2>CPU</h2>
+
             <p>Nombre de cœurs : {{ cpu_cores }}</p>
             <p>Fréquence actuelle : {{ cpu_frequency }} MHz</p>
             <p>Pourcentage d'utilisation : {{ cpu_usage }} %</p>
+
         </section>
 
+
+        <!-- Section contenant les informations de la mémoire RAM -->
         <section>
+
             <h2>Mémoire</h2>
+
             <p>RAM totale : {{ total_ram }} GB</p>
             <p>RAM utilisée : {{ used_ram }} GB</p>
             <p>Pourcentage d'utilisation : {{ ram_usage }} %</p>
+
+            <!-- Barre de progression de l'utilisation de la RAM -->
+            <!-- value correspond au pourcentage actuel -->
+            <!-- max correspond à la valeur maximale de 100 -->
             <progress value="{{ ram_usage }}" max="100"></progress>
+
         </section>
 
+
+        <!-- Section contenant les informations du réseau -->
         <section>
+
             <h2>Réseau</h2>
+
             <p>Adresse IP principale : {{ main_ip_address }}</p>
+
         </section>
 
+
+        <!-- Section contenant les informations des processus -->
         <section>
 
             <h2>Processus</h2>
 
+            <!-- Sous-titre du classement CPU -->
             <h3>Top 3 des processus CPU</h3>
 
+            <!-- La balise table permet de créer un tableau -->
             <table>
 
-                <tr> # balise tr permet d'ajouter une ligne
-                    <th>Nom du processus</th> # balise th permet de mettre de mettre des titres en gras
+                <!-- La balise tr permet de créer une ligne -->
+                <!-- La balise th permet de créer une cellule de titre -->
+                <tr>
+                    <th>Nom du processus</th>
                     <th>Utilisation CPU (%)</th>
                 </tr>
 
+                <!-- La balise td permet de créer une cellule de données -->
+
+                <!-- Premier processus du classement CPU -->
                 <tr>
-                    <td>{{ cpu_process_1 }}</td> # balise td permet d'ajouter des infos dans des cases
+                    <td>{{ cpu_process_1 }}</td>
                     <td>{{ cpu_usage_1 }}</td>
                 </tr>
 
+                <!-- Deuxième processus du classement CPU -->
                 <tr>
                     <td>{{ cpu_process_2 }}</td>
                     <td>{{ cpu_usage_2 }}</td>
                 </tr>
 
+                <!-- Troisième processus du classement CPU -->
                 <tr>
                     <td>{{ cpu_process_3 }}</td>
                     <td>{{ cpu_usage_3 }}</td>
@@ -87,63 +142,81 @@
             </table>
 
 
-
+            <!-- Sous-titre du classement RAM -->
             <h3>Top 3 des processus RAM</h3>
 
+            <!-- Tableau des trois processus consommant le plus de RAM -->
             <table>
+
+                <!-- Titres des colonnes -->
                 <tr>
                     <th>Nom du processus</th>
                     <th>Utilisation RAM (%)</th>
                 </tr>
+
+                <!-- Premier processus du classement RAM -->
                 <tr>
                     <td>{{ ram_process_1 }}</td>
                     <td>{{ ram_usage_1 }}</td>
                 </tr>
+
+                <!-- Deuxième processus du classement RAM -->
                 <tr>
                     <td>{{ ram_process_2 }}</td>
                     <td>{{ ram_usage_2 }}</td>
                 </tr>
+
+                <!-- Troisième processus du classement RAM -->
                 <tr>
                     <td>{{ ram_process_3 }}</td>
                     <td>{{ ram_usage_3 }}</td>
                 </tr>
+
             </table>
 
         </section>
 
 
+        <!-- Section contenant les statistiques des fichiers -->
         <section>
 
             <h2>Fichiers</h2>
 
+            <!-- Affichage du nombre total de fichiers du dossier -->
             <p>Nombre total de fichiers : {{ total_files }}</p>
 
+            <!-- Tableau des statistiques par extension -->
             <table>
 
+                <!-- Titres des colonnes -->
                 <tr>
                     <th>Extension</th>
                     <th>Nombre de fichiers</th>
                     <th>Pourcentage (%)</th>
                 </tr>
 
+                <!-- Nombre et pourcentage des fichiers texte -->
                 <tr>
                     <td>.txt</td>
                     <td>{{ txt_count }}</td>
                     <td>{{ txt_percent }}</td>
                 </tr>
 
+                <!-- Nombre et pourcentage des fichiers Python -->
                 <tr>
                     <td>.py</td>
                     <td>{{ py_count }}</td>
                     <td>{{ py_percent }}</td>
                 </tr>
 
+                <!-- Nombre et pourcentage des fichiers PDF -->
                 <tr>
                     <td>.pdf</td>
                     <td>{{ pdf_count }}</td>
                     <td>{{ pdf_percent }}</td>
                 </tr>
 
+                <!-- Nombre et pourcentage des fichiers JPG -->
                 <tr>
                     <td>.jpg</td>
                     <td>{{ jpg_count }}</td>
@@ -154,43 +227,17 @@
 
         </section>
 
-
-
-
-
-
     </main>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-    </main>
-
-
-
-
+    <!-- Pied de page contenant les informations de génération -->
     <footer>
+
         <p>Rapport généré par monitor.py</p>
         <p>Date et heure de génération : {{ timestamp }}</p>
+
     </footer>
 
-
 </body>
-
-
-
-
-
-
 
 </html>
