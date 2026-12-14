@@ -131,6 +131,10 @@ uptime = current_date - boot_date
 # On conserve uniquement les secondes entières
 uptime = datetime.timedelta(seconds=int(uptime.total_seconds()))
 
+# Avec total_seconds on met uptime tout en secondes
+# Avec int() on prend juste la partie entière de notre resultat en secondes
+# Avec timedelta transforme cette valeur en seconde en une durée sous la forme jours, heures:minutes:secondes.microsecondes
+
 print("Le temps écoulé depuis le démarrage est de : ", uptime)
 
 
@@ -176,8 +180,7 @@ for i in psutil.process_iter():
     except (psutil.NoSuchProcess, psutil.AccessDenied):
         continue
 
-# Si un processus disparaît ou si son accès est refusé,
-# on passe au processus suivant sans arrêter le programme.
+# Pour chaque processus, on essaie d'afficher ses informations sauf si processus introuvable ou pas d'accès dans ce cas on continue avec l'autre processus
 
 
 # Liste des processus en cours avec leur consommation RAM (%)
