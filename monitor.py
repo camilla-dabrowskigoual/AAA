@@ -5,6 +5,21 @@ import socket
 import time
 import psutil
 
+EXTRA_EXTENSIONS = [
+    ".jpg",
+    ".pdf",
+    ".py",
+    ".txt",
+    ".js",
+    ".mp3",
+    ".mp4",
+    ".docx",
+    ".html",
+    ".css",
+    ".png",
+    ".xlsx",
+]
+
 
 def get_main_ip():
   try:
@@ -12,7 +27,18 @@ def get_main_ip():
       s.connect(("8.8.8.8", 80))
       return s.getsockname()[0]
   except OSError:
-    return socket.gethostbyname(socket.gethostname())
+    try:
+      return socket.gethostbyname(socket.gethostname())
+    except OSError:
+      return "127.0.0.1"
+
+
+def get_load_average():
+  try:
+    load1, load5, load15 = psutil.getloadavg()
+    return round(load1, 2), round(load5, 2), round(load15, 2)
+  except (AttributeError, OSError):
+    return 0.0, 0.0, 0.0
 
 
 def analyze_directory(target_dir: Path):
@@ -22,11 +48,14 @@ def analyze_directory(target_dir: Path):
 
   if target_dir.exists() and target_dir.is_dir():
     for entry in target_dir.iterdir():
-      if entry.is_file():
-        total_tracked += 1
-        ext = entry.suffix.lower()
-        if ext in counts:
-          counts[ext] += 1
+      try:
+        if entry.is_file():
+          total_tracked += 1
+          ext = entry.suffix.lower()
+          if ext in counts:
+            counts[ext] += 1
+      except OSError:
+        continue
 
   percentages = {}
   for ext in extensions:
@@ -35,6 +64,49 @@ def analyze_directory(target_dir: Path):
     else:
       percentages[ext] = 0.0
   return counts, percentages, total_tracked
+
+
+def analyze_directory_deep(target_dir: Path):
+  ext_counts = {ext: 0 for ext in EXTRA_EXTENSIONS}
+  ext_sizes_bytes = {ext: 0 for ext in EXTRA_EXTENSIONS}
+  subfolders = []
+  file_sizes = []
+
+  if target_dir.exists() and target_dir.is_dir():
+    try:
+      subfolders = [str(p) for p in target_dir.rglob("*/")]
+    except OSError:
+      subfolders = []
+
+    for entry in target_dir.rglob("*"):
+      try:
+        if entry.is_file():
+          size_bytes = entry.stat().st_size
+          file_sizes.append((size_bytes, str(entry)))
+
+          ext = entry.suffix.lower()
+          if ext in ext_counts:
+            ext_counts[ext] += 1
+            ext_sizes_bytes[ext] += size_bytes
+      except (OSError, PermissionError):
+        continue
+
+  ext_sizes_gb = {
+      ext: round(size_bytes / (10**9), 4)
+      for ext, size_bytes in ext_sizes_bytes.items()
+  }
+  file_sizes.sort(reverse=True)
+  top3_largest = [
+      {"path": path, "size_gb": round(size_bytes / (10**9), 4)}
+      for size_bytes, path in file_sizes[:3]
+  ]
+
+  return {
+      "subfolders": subfolders,
+      "ext_counts": ext_counts,
+      "ext_sizes_gb": ext_sizes_gb,
+      "top3_largest": top3_largest,
+  }
 
 
 def format_top_process(proc_dict, metric_key, unit):
@@ -46,12 +118,19 @@ def format_top_process(proc_dict, metric_key, unit):
   )
 
 
+def format_top_file(file_info):
+  if not file_info:
+    return "Aucun fichier disponible"
+  return f"{file_info['path']} : {file_info['size_gb']} GB"
+
+
 def main():
   # --- 1. Informations système et réseau ---
   machine = socket.gethostname()
   version = platform.platform()
   users_count = len(psutil.users())
   ip = get_main_ip()
+  load1, load5, load15 = get_load_average()
 
   boot_timestamp = psutil.boot_time()
   boot_time_str = datetime.fromtimestamp(boot_timestamp).strftime(
@@ -60,10 +139,13 @@ def main():
   uptime_min = int((time.time() - boot_timestamp) // 60)
 
   # --- 2. Informations CPU ---
-  coeurs = psutil.cpu_count(logical=True)
+  physical_cores = psutil.cpu_count(logical=False) or 0
+  logical_cores = psutil.cpu_count(logical=True) or 0
+  coeurs = logical_cores
   freq = psutil.cpu_freq()
   cpu_freq_mhz = round(freq.current, 1) if (freq and freq.current) else 0.0
   cpu = psutil.cpu_percent(interval=1)
+  percpu_usage = psutil.cpu_percent(interval=0.5, percpu=True)
 
   # --- 3. Informations mémoire ---
   ram_vm = psutil.virtual_memory()
@@ -97,12 +179,14 @@ def main():
   top3_ram = sorted(procs, key=lambda x: x["memory_percent"], reverse=True)[:3]
   top3_cpu = sorted(procs, key=lambda x: x["cpu_percent"], reverse=True)[:3]
 
-  # --- 5. Analyse de fichiers ---
+  # --- 5. Analyse de fichiers (simple + avancée récursive) ---
   target_dir = Path.home() / "Documents"
   if not target_dir.exists():
     target_dir = Path.home()
 
   file_counts, file_percentages, total_files = analyze_directory(target_dir)
+  deep_data = analyze_directory_deep(target_dir)
+  top3_files = deep_data["top3_largest"]
 
   # --- 6. Préparation des variables pour template.html ---
   context = {
@@ -112,8 +196,14 @@ def main():
       "uptime_minutes": uptime_min,
       "users_count": users_count,
       "cpu_cores": coeurs,
+      "physical_cores": physical_cores,
+      "logical_cores": logical_cores,
+      "percpu_usage": percpu_usage,
       "cpu_freq_mhz": cpu_freq_mhz,
       "cpu_percent": cpu,
+      "load1": load1,
+      "load5": load5,
+      "load15": load15,
       "ram_used_gb": ram_used_gb,
       "ram_total_gb": ram_total_gb,
       "ram_percent": ram,
@@ -137,6 +227,7 @@ def main():
           top3_cpu[2] if len(top3_cpu) > 2 else None, "cpu_percent", "%"
       ),
       "watched_dir": str(target_dir),
+      "subfolders_count": len(deep_data["subfolders"]),
       "total_files": total_files,
       "txt_count": file_counts[".txt"],
       "txt_percent": file_percentages[".txt"],
@@ -146,6 +237,39 @@ def main():
       "pdf_percent": file_percentages[".pdf"],
       "jpg_count": file_counts[".jpg"],
       "jpg_percent": file_percentages[".jpg"],
+      "deep_jpg_count": deep_data["ext_counts"][".jpg"],
+      "deep_pdf_count": deep_data["ext_counts"][".pdf"],
+      "deep_py_count": deep_data["ext_counts"][".py"],
+      "deep_txt_count": deep_data["ext_counts"][".txt"],
+      "deep_js_count": deep_data["ext_counts"][".js"],
+      "deep_mp3_count": deep_data["ext_counts"][".mp3"],
+      "deep_mp4_count": deep_data["ext_counts"][".mp4"],
+      "deep_docx_count": deep_data["ext_counts"][".docx"],
+      "deep_html_count": deep_data["ext_counts"][".html"],
+      "deep_css_count": deep_data["ext_counts"][".css"],
+      "deep_png_count": deep_data["ext_counts"][".png"],
+      "deep_xlsx_count": deep_data["ext_counts"][".xlsx"],
+      "size_jpg_gb": deep_data["ext_sizes_gb"][".jpg"],
+      "size_pdf_gb": deep_data["ext_sizes_gb"][".pdf"],
+      "size_py_gb": deep_data["ext_sizes_gb"][".py"],
+      "size_txt_gb": deep_data["ext_sizes_gb"][".txt"],
+      "size_js_gb": deep_data["ext_sizes_gb"][".js"],
+      "size_mp3_gb": deep_data["ext_sizes_gb"][".mp3"],
+      "size_mp4_gb": deep_data["ext_sizes_gb"][".mp4"],
+      "size_docx_gb": deep_data["ext_sizes_gb"][".docx"],
+      "size_html_gb": deep_data["ext_sizes_gb"][".html"],
+      "size_css_gb": deep_data["ext_sizes_gb"][".css"],
+      "size_png_gb": deep_data["ext_sizes_gb"][".png"],
+      "size_xlsx_gb": deep_data["ext_sizes_gb"][".xlsx"],
+      "top_file_1": format_top_file(
+          top3_files[0] if len(top3_files) > 0 else None
+      ),
+      "top_file_2": format_top_file(
+          top3_files[1] if len(top3_files) > 1 else None
+      ),
+      "top_file_3": format_top_file(
+          top3_files[2] if len(top3_files) > 2 else None
+      ),
       "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
   }
 

@@ -44,7 +44,6 @@ header {
   padding: 8px 4px 18px;
 }
 
-
 header h1 {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -126,7 +125,7 @@ header p {
   background: rgba(255, 255, 255, 0.35);
 }
 
-/* Grands chiffres Serif (style 9 / 5.3 / 4.2M / 82%) */
+/* Grands chiffres Serif */
 .kpi-value {
   font-family: var(--font-serif);
   font-size: clamp(2.4rem, 3.6vw, 3.6rem);
@@ -160,6 +159,41 @@ header p {
   border-radius: 3px;
 }
 
+/* Load average & détail par cœur CPU */
+.load-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.78rem;
+  padding: 7px 10px;
+  margin-bottom: 12px;
+  background: rgba(17, 17, 17, 0.06);
+  border-left: 2px solid var(--ink);
+}
+
+.percpu-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(17, 17, 17, 0.25);
+  font-size: 0.78rem;
+}
+
+.percpu-label {
+  display: block;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.percpu-values {
+  display: block;
+  font-family: monospace;
+  font-size: 0.75rem;
+  word-break: break-word;
+  background: rgba(17, 17, 17, 0.08);
+  padding: 5px 7px;
+}
+
 .card-dots {
   font-weight: 700;
   letter-spacing: 2px;
@@ -167,7 +201,7 @@ header p {
   padding-top: 8px;
 }
 
-/* Barres de progression noires sur piste translucide (style Credit Limit 75%) */
+/* Barres de progression noires sur piste translucide */
 .progress-group {
   display: flex;
   flex-direction: column;
@@ -231,7 +265,7 @@ progress::-moz-progress-bar {
   color: var(--ink-muted);
 }
 
-/* Carte Verte : graphique en barres + répartition fichiers */
+/* Carte Verte : graphique en barres + répartition fichiers + 12 extensions */
 .bar-chart {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -275,7 +309,37 @@ progress::-moz-progress-bar {
   padding: 4px 0;
 }
 
-/* Carte Camel : Top 3 Processus */
+.deep-extensions-box {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(17, 17, 17, 0.28);
+}
+
+.deep-extensions-box h3 {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.ext-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 12px;
+  font-size: 0.76rem;
+}
+
+.ext-grid li {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px dashed rgba(17, 17, 17, 0.16);
+}
+
+/* Carte Camel : Top 3 Processus & Top 3 Fichiers */
 .pill-dots {
   display: flex;
   gap: 5px;
@@ -301,9 +365,14 @@ progress::-moz-progress-bar {
   margin-top: 6px;
 }
 
+.process-columns.three-cols {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
 .process-col h3 {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 400;
   margin-bottom: 10px;
   padding-bottom: 6px;
@@ -312,7 +381,7 @@ progress::-moz-progress-bar {
 
 .process-col ol {
   padding-left: 18px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .process-col li {
@@ -329,6 +398,12 @@ footer {
 }
 
 /* Responsive tablette & mobile */
+@media (max-width: 1120px) {
+  .process-columns.three-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 @media (max-width: 1024px) {
   .bento-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -358,7 +433,12 @@ footer {
     grid-column: span 1;
   }
 
-  .process-columns {
+  .process-columns,
+  .process-columns.three-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .ext-grid {
     grid-template-columns: 1fr;
   }
 }

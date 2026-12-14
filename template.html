@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="30">
   <title>Challenge Triple A - {{ hostname }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,10 +14,9 @@
   <div class="dashboard-frame">
     <header>
       <div class="header-title">
-    
         <h1>Dashboard — {{ hostname }}</h1>
       </div>
-      <p>Généré le : {{ generated_at }}</p>
+      <p>Généré le : {{ generated_at }} · Auto-refresh 30s</p>
     </header>
 
     <main class="bento-grid">
@@ -38,15 +38,26 @@
           <span class="card-icon" aria-hidden="true">↗</span>
         </div>
         <div class="kpi-value">{{ cpu_percent }}<span class="kpi-unit">%</span></div>
-        <p class="kpi-label">{{ cpu_cores }} cœurs · {{ cpu_freq_mhz }} MHz</p>
+        <p class="kpi-label">{{ physical_cores }} physiques · {{ logical_cores }} logiques · {{ cpu_freq_mhz }} MHz</p>
+
+        <div class="load-strip">
+          <span>Load 1m : <strong>{{ load1 }}</strong></span>
+          <span>5m : <strong>{{ load5 }}</strong></span>
+          <span>15m : <strong>{{ load15 }}</strong></span>
+        </div>
+
         <div class="progress-block">
           <div class="progress-meta">
-            <span>Utilisation CPU</span>
+            <span>Utilisation CPU globale</span>
             <span>{{ cpu_percent }} %</span>
           </div>
           <progress value="{{ cpu_percent }}" max="100"></progress>
         </div>
-        <div class="card-dots" aria-hidden="true">•••</div>
+
+        <div class="percpu-box">
+          <span class="percpu-label">Par cœur logique :</span>
+          <code class="percpu-values">{{ percpu_usage }}</code>
+        </div>
       </section>
 
       <!-- Bloc 3 : Orange vif (Bas-Gauche large) — Système -->
@@ -64,6 +75,7 @@
           <li><span>OS</span><strong>{{ os_version }}</strong></li>
           <li><span>Démarrage</span><strong>{{ boot_time }}</strong></li>
           <li><span>Utilisateurs connectés</span><strong>{{ users_count }}</strong></li>
+          <li><span>Sous-dossiers scannés</span><strong>{{ subfolders_count }}</strong></li>
         </ul>
       </section>
 
@@ -74,7 +86,7 @@
           <span class="card-icon" aria-hidden="true">▤</span>
         </div>
         <div class="kpi-value">{{ total_files }}</div>
-        <p class="kpi-label">Total analysé dans <code>{{ watched_dir }}</code></p>
+        <p class="kpi-label">Total analysé dans <code>{{ watched_dir }}</code> ({{ subfolders_count }} sous-dossiers)</p>
 
         <!-- Graphique en barres verticales inspiré de la maquette -->
         <div class="bar-chart" aria-hidden="true">
@@ -102,6 +114,24 @@
           <li><span>.pdf</span><strong>{{ pdf_count }} ({{ pdf_percent }} %)</strong></li>
           <li><span>.jpg</span><strong>{{ jpg_count }} ({{ jpg_percent }} %)</strong></li>
         </ul>
+
+        <div class="deep-extensions-box">
+          <h3>Scan récursif (12 extensions · count / GB)</h3>
+          <ul class="ext-grid">
+            <li><span>.jpg</span><strong>{{ deep_jpg_count }} · {{ size_jpg_gb }} GB</strong></li>
+            <li><span>.pdf</span><strong>{{ deep_pdf_count }} · {{ size_pdf_gb }} GB</strong></li>
+            <li><span>.py</span><strong>{{ deep_py_count }} · {{ size_py_gb }} GB</strong></li>
+            <li><span>.txt</span><strong>{{ deep_txt_count }} · {{ size_txt_gb }} GB</strong></li>
+            <li><span>.js</span><strong>{{ deep_js_count }} · {{ size_js_gb }} GB</strong></li>
+            <li><span>.mp3</span><strong>{{ deep_mp3_count }} · {{ size_mp3_gb }} GB</strong></li>
+            <li><span>.mp4</span><strong>{{ deep_mp4_count }} · {{ size_mp4_gb }} GB</strong></li>
+            <li><span>.docx</span><strong>{{ deep_docx_count }} · {{ size_docx_gb }} GB</strong></li>
+            <li><span>.html</span><strong>{{ deep_html_count }} · {{ size_html_gb }} GB</strong></li>
+            <li><span>.css</span><strong>{{ deep_css_count }} · {{ size_css_gb }} GB</strong></li>
+            <li><span>.png</span><strong>{{ deep_png_count }} · {{ size_png_gb }} GB</strong></li>
+            <li><span>.xlsx</span><strong>{{ deep_xlsx_count }} · {{ size_xlsx_gb }} GB</strong></li>
+          </ul>
+        </div>
       </section>
 
       <!-- Bloc 5 : Or olive (Colonne 4 haute) — Mémoire RAM -->
@@ -131,10 +161,10 @@
         </div>
       </section>
 
-      <!-- Bloc 6 : Camel / Sable (Bas-Droite large) — Top 3 Processus -->
+      <!-- Bloc 6 : Camel / Sable (Bas-Droite large) — Top 3 Processus & Top 3 Fichiers -->
       <section id="processes" class="card card-tan">
         <div class="card-top">
-          <h2>Top 3 Processus</h2>
+          <h2>Top 3 Processus &amp; Fichiers</h2>
           <div class="pill-dots" aria-hidden="true">
             <span class="dot d1"></span>
             <span class="dot d2"></span>
@@ -145,7 +175,7 @@
           </div>
         </div>
 
-        <div class="process-columns">
+        <div class="process-columns three-cols">
           <div class="process-col">
             <h3>Top 3 RAM</h3>
             <ol>
@@ -162,12 +192,20 @@
               <li>{{ top_cpu_3 }}</li>
             </ol>
           </div>
+          <div class="process-col">
+            <h3>Top 3 Fichiers (GB)</h3>
+            <ol>
+              <li>{{ top_file_1 }}</li>
+              <li>{{ top_file_2 }}</li>
+              <li>{{ top_file_3 }}</li>
+            </ol>
+          </div>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>Challenge Triple A — Script monitor.py</p>
+      <p>Challenge Triple A — Script monitor.py · Auto-refresh 30s</p>
     </footer>
   </div>
 </body>
