@@ -20,8 +20,9 @@ print("Le nombre de coeurs physiques du processeur CPU est de ", number_hearts_C
 
 # Fréquence actuelle du CPU
 
-frequence_CPU = psutil.cpu_freq().current
+frequence_CPU = round(psutil.cpu_freq().current, 2)
 # On met .current pour avoir la fréquence actuelle du CPU
+# round() permet d'arrondir le résultat à 2 chiffres après la virgule   
 
 print("La fréquence actuelle du CPU est de ", frequence_CPU, "MHz")
 
@@ -29,7 +30,7 @@ print("La fréquence actuelle du CPU est de ", frequence_CPU, "MHz")
 # Pourcentage d'utilisation du CPU
 # Permet de savoir si le CPU est plus ou moins occupé à réaliser des tâches
 
-utilization_CPU = psutil.cpu_percent(interval=2)
+utilization_CPU = round(psutil.cpu_percent(interval=2), 2)
 # On met interval=2, c'est-à-dire qu'on mesure l'activité du CPU pendant 2s
 
 print("Le pourcentage d'utilisation du CPU est de ", utilization_CPU, "%")
@@ -48,7 +49,7 @@ print("La RAM utilisée en octets est de ", used_RAM_octet, "octets")
 
 # RAM utilisée (en GB)
 
-used_RAM_GB = used_RAM_octet/10**9
+used_RAM_GB = round(used_RAM_octet/10**9, 2)
 
 print("La RAM utilisée en GB est de ", used_RAM_GB, "GB")
 
@@ -62,14 +63,14 @@ print("La RAM totale en octets est de ", all_RAM_octet, "octets")
 
 # RAM totale (en GB)
 
-all_RAM_GB = all_RAM_octet/10**9
+all_RAM_GB = round(all_RAM_octet/10**9, 2)
 
 print("La RAM totale en GB est de ", all_RAM_GB, "GB")
 
 
 # Pourcentage d'utilisation de la RAM
 
-utilization_RAM = psutil.virtual_memory().percent
+utilization_RAM = round(psutil.virtual_memory().percent, 2)
 
 print("Le pourcentage d'utilisation de la RAM est de ", utilization_RAM, "%")
 
@@ -114,8 +115,9 @@ boot_time = psutil.boot_time()
 boot_date = datetime.datetime.fromtimestamp(boot_time)
 # On convertit ce temps écoulé en une date et une heure
 
-boot_hour = boot_date.time()
+boot_hour = boot_date.time().replace(microsecond=0)
 # On extrait seulement l'heure avec .time()
+# replace(microsecond=0) permet de supprimer les microsecondes
 
 print("L'heure de démarrage du système est : ", boot_hour)
 
@@ -125,6 +127,9 @@ print("L'heure de démarrage du système est : ", boot_hour)
 current_date = datetime.datetime.now()
 
 uptime = current_date - boot_date
+
+# On conserve uniquement les secondes entières
+uptime = datetime.timedelta(seconds=int(uptime.total_seconds()))
 
 print("Le temps écoulé depuis le démarrage est de : ", uptime)
 
@@ -167,7 +172,7 @@ print("L'adresse IP principale est : ", main_adress_IP)
 
 for i in psutil.process_iter():
     try:
-        print("La consommation CPU du processus ", i.name(), "est de ", i.cpu_percent(interval=0.1), "%")
+        print("La consommation CPU du processus ", i.name(), "est de ", round(i.cpu_percent(interval=0.1), 2), "%")
     except (psutil.NoSuchProcess, psutil.AccessDenied):
         continue
 
@@ -179,7 +184,7 @@ for i in psutil.process_iter():
 
 for i in psutil.process_iter():
     try:
-        print("La consommation RAM du processus ", i.name(), "est de ", i.memory_percent(), "%")
+        print("La consommation RAM du processus ", i.name(), "est de ", round(i.memory_percent(), 2), "%")
     except (psutil.NoSuchProcess, psutil.AccessDenied):
         continue
 
@@ -205,7 +210,7 @@ list_top3_CPU = list_CPU[:3]
 print("Le top 3 des processus qui ont leur consommation CPU la plus élevée est : ")
 
 for j in list_top3_CPU:
-    print(j[1], ":", j[0], "%")
+    print(j[1], ":", round(j[0], 2), "%")
 
 
 # Top 3 des processus qui ont leur consommation RAM la plus élevée (%)
@@ -225,7 +230,7 @@ list_top3_RAM = list_RAM[:3]
 print("Le top 3 des processus qui ont leur consommation RAM la plus élevée est : ")
 
 for j in list_top3_RAM:
-    print(j[1], ":", j[0], "%")
+    print(j[1], ":", round(j[0], 2), "%")
 
 
 
@@ -282,10 +287,10 @@ print("Le nombre de fichiers total est : ", count_total)
 
 if count_total > 0:
 
-    percent_txt = (count_txt/count_total)*100
-    percent_py = (count_py/count_total)*100
-    percent_pdf = (count_pdf/count_total)*100
-    percent_jpg = (count_jpg/count_total)*100
+    percent_txt = round((count_txt/count_total)*100, 2)
+    percent_py = round((count_py/count_total)*100, 2)
+    percent_pdf = round((count_pdf/count_total)*100, 2)
+    percent_jpg = round((count_jpg/count_total)*100, 2)
 
     print("Le pourcentage que représente les fichiers de type .txt par rapport au total est de : ", percent_txt, "%")
     print("Le pourcentage que représente les fichiers de type .py par rapport au total est de : ", percent_py, "%")
@@ -327,9 +332,9 @@ basic_count_jpg = count_jpg
 load_average = psutil.getloadavg()
 # La fonction getloadavg() renvoie un tuple de 3 valeurs (load1, load5, load15)
 
-load1 = load_average[0]
-load5 = load_average[1]
-load15 = load_average[2]
+load1 = round(load_average[0], 2)
+load5 = round(load_average[1], 2)
+load15 = round(load_average[2], 2)
 
 print("La charge système moyenne sur la dernière minute load1 est de : ", load1)
 print("La charge système moyenne sur les 5 dernières minutes load5 est de : ", load5)
@@ -515,18 +520,20 @@ for i in elements:
         if i.name.endswith(".xlsx"):
             size_xlsx = size_xlsx + i.stat().st_size
 
-print("La taille totale des fichiers de type .jpg est de : ", size_jpg/10**9, "GB")
-print("La taille totale des fichiers de type .pdf est de : ", size_pdf/10**9, "GB")
-print("La taille totale des fichiers de type .py est de : ", size_py/10**9, "GB")
-print("La taille totale des fichiers de type .txt est de : ", size_txt/10**9, "GB")
-print("La taille totale des fichiers de type .js est de : ", size_js/10**9, "GB")
-print("La taille totale des fichiers de type .mp3 est de : ", size_mp3/10**9, "GB")
-print("La taille totale des fichiers de type .mp4 est de : ", size_mp4/10**9, "GB")
-print("La taille totale des fichiers de type .docx est de : ", size_docx/10**9, "GB")
-print("La taille totale des fichiers de type .html est de : ", size_html/10**9, "GB")
-print("La taille totale des fichiers de type .css est de : ", size_css/10**9, "GB")
-print("La taille totale des fichiers de type .png est de : ", size_png/10**9, "GB")
-print("La taille totale des fichiers de type .xlsx est de : ", size_xlsx/10**9, "GB")
+# On conserve les tailles en octets pour éviter les nombres en notation scientifique
+
+print("La taille totale des fichiers de type .jpg est de : ", size_jpg, "octets")
+print("La taille totale des fichiers de type .pdf est de : ", size_pdf, "octets")
+print("La taille totale des fichiers de type .py est de : ", size_py, "octets")
+print("La taille totale des fichiers de type .txt est de : ", size_txt, "octets")
+print("La taille totale des fichiers de type .js est de : ", size_js, "octets")
+print("La taille totale des fichiers de type .mp3 est de : ", size_mp3, "octets")
+print("La taille totale des fichiers de type .mp4 est de : ", size_mp4, "octets")
+print("La taille totale des fichiers de type .docx est de : ", size_docx, "octets")
+print("La taille totale des fichiers de type .html est de : ", size_html, "octets")
+print("La taille totale des fichiers de type .css est de : ", size_css, "octets")
+print("La taille totale des fichiers de type .png est de : ", size_png, "octets")
+print("La taille totale des fichiers de type .xlsx est de : ", size_xlsx, "octets")
 
 
 
@@ -552,14 +559,12 @@ top3_list_size = list_size[:3]
 print("Le top 3 des fichiers les plus volumineux est : ")
 
 for j in top3_list_size:
-    print(j[1], ":", j[0]/10**9, "GB")
+    print(j[1], ":", j[0], "octets")
 
 
 
 
 # GENERATION DU RAPPORT HTML
-
-
 
 
 # Lecture du fichier HTML
@@ -586,7 +591,7 @@ html = html.replace("{{ machine_name }}", name)
 
 html = html.replace("{{ operating_system }}", distribution + " " + version)
 
-html = html.replace("{{ uptime }}", str(uptime))
+html = html.replace("{{ uptime }}", str(uptime)) # On met str() car dans replace il faut seulement des chaînes de caractères
 
 html = html.replace("{{ connected_users }}", str(number_users_connected))
 
@@ -624,7 +629,17 @@ html = html.replace("{{ main_ip_address }}", main_adress_IP)
 
 # Date et heure de génération
 
-html = html.replace("{{ timestamp }}", str(datetime.datetime.now()))
+timestamp = datetime.datetime.now().strftime("%d/%m/%Y à %H:%M:%S")
+
+# strftime() permet de choisir le format d'affichage de la date et de l'heure
+# %d = jour
+# %m = mois
+# %Y = année
+# %H = heures
+# %M = minutes
+# %S = secondes
+
+html = html.replace("{{ timestamp }}", timestamp)
 
 
 
@@ -637,13 +652,13 @@ html = html.replace("{{ timestamp }}", str(datetime.datetime.now()))
 # [1] correspond au nom du processus
 
 html = html.replace("{{ cpu_process_1 }}", list_top3_CPU[0][1])
-html = html.replace("{{ cpu_usage_1 }}", str(list_top3_CPU[0][0]))
+html = html.replace("{{ cpu_usage_1 }}", str(round(list_top3_CPU[0][0], 2)))
 
 html = html.replace("{{ cpu_process_2 }}", list_top3_CPU[1][1])
-html = html.replace("{{ cpu_usage_2 }}", str(list_top3_CPU[1][0]))
+html = html.replace("{{ cpu_usage_2 }}", str(round(list_top3_CPU[1][0], 2)))
 
 html = html.replace("{{ cpu_process_3 }}", list_top3_CPU[2][1])
-html = html.replace("{{ cpu_usage_3 }}", str(list_top3_CPU[2][0]))
+html = html.replace("{{ cpu_usage_3 }}", str(round(list_top3_CPU[2][0], 2)))
 
 
 
@@ -651,13 +666,13 @@ html = html.replace("{{ cpu_usage_3 }}", str(list_top3_CPU[2][0]))
 # Remplacement des processus RAM
 
 html = html.replace("{{ ram_process_1 }}", list_top3_RAM[0][1])
-html = html.replace("{{ ram_usage_1 }}", str(list_top3_RAM[0][0]))
+html = html.replace("{{ ram_usage_1 }}", str(round(list_top3_RAM[0][0], 2)))
 
 html = html.replace("{{ ram_process_2 }}", list_top3_RAM[1][1])
-html = html.replace("{{ ram_usage_2 }}", str(list_top3_RAM[1][0]))
+html = html.replace("{{ ram_usage_2 }}", str(round(list_top3_RAM[1][0], 2)))
 
 html = html.replace("{{ ram_process_3 }}", list_top3_RAM[2][1])
-html = html.replace("{{ ram_usage_3 }}", str(list_top3_RAM[2][0]))
+html = html.replace("{{ ram_usage_3 }}", str(round(list_top3_RAM[2][0], 2)))
 
 
 
