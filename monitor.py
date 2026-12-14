@@ -586,7 +586,7 @@ html = html.replace("{{ machine_name }}", name)
 
 html = html.replace("{{ operating_system }}", distribution + " " + version)
 
-html = html.replace("{{ uptime }}", str(uptime))
+html = html.replace("{{ uptime }}", str(uptime)) # On met str() car dans replace il faut seulement des chaînes de caractères
 
 html = html.replace("{{ connected_users }}", str(number_users_connected))
 
