@@ -1,243 +1,212 @@
-<!-- Indique que le document utilise HTML5 -->
 <!DOCTYPE html>
-
-<!-- Indique que la langue de la page est le français -->
 <html lang="fr">
-
-<!-- En-tête contenant les paramètres de la page -->
 <head>
-
-    <!-- Permet d'afficher correctement les accents -->
-    <meta charset="UTF-8">
-
-    <!-- Permet d'adapter la page à la taille de l'écran -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Permet d'actualiser la page HTML toutes les 30 secondes -->
-    <meta http-equiv="refresh" content="30">
-
-    <!-- Titre affiché dans l'onglet du navigateur -->
-    <title>Information Ubuntu</title>
-
-    <!-- Permet de relier le fichier HTML au fichier CSS -->
-    <link rel="stylesheet" href="template.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="30">
+  <title>Challenge Triple A - {{ hostname }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="template.css">
 </head>
-
-
-<!-- Contenu visible de la page -->
 <body>
-
-    <!-- En-tête de la page -->
+  <div class="dashboard-frame">
     <header>
-
-        <!-- Titre principal de la page -->
-        <h1>Challenge Triple A - Monitoring système</h1>
-
-        <!-- Date et heure de génération du rapport -->
-        <p>Date et heure de génération : {{ timestamp }}</p>
-
+      <div class="header-title">
+        <h1>Dashboard — {{ hostname }}</h1>
+      </div>
+      <p>Généré le : {{ generated_at }} · Auto-refresh 30s</p>
     </header>
 
+    <main class="bento-grid">
+      <!-- Bloc 1 : Jaune (Haut-Gauche 1) — Réseau -->
+      <section id="network" class="card card-yellow">
+        <div class="card-top">
+          <h2>Réseau</h2>
+          <span class="card-icon" aria-hidden="true">⇄</span>
+        </div>
+        <div class="kpi-value kpi-ip">{{ ip_address }}</div>
+        <p class="kpi-label">Adresse IP principale</p>
+        <div class="card-dots" aria-hidden="true">•••</div>
+      </section>
 
-    <!-- Contenu principal de la page -->
-    <main>
+      <!-- Bloc 2 : Crème (Haut-Gauche 2) — Processeur -->
+      <section id="cpu" class="card card-cream">
+        <div class="card-top">
+          <h2>Processeur (CPU)</h2>
+          <span class="card-icon" aria-hidden="true">↗</span>
+        </div>
+        <div class="kpi-value">{{ cpu_percent }}<span class="kpi-unit">%</span></div>
+        <p class="kpi-label">{{ physical_cores }} physiques · {{ logical_cores }} logiques · {{ cpu_freq_mhz }} MHz</p>
 
-        <!-- Les doubles accolades contiennent les variables
-             qui seront remplacées par le programme Python -->
+        <div class="load-strip">
+          <span>Load 1m : <strong>{{ load1 }}</strong></span>
+          <span>5m : <strong>{{ load5 }}</strong></span>
+          <span>15m : <strong>{{ load15 }}</strong></span>
+        </div>
 
+        <div class="progress-block">
+          <div class="progress-meta">
+            <span>Utilisation CPU globale</span>
+            <span>{{ cpu_percent }} %</span>
+          </div>
+          <progress value="{{ cpu_percent }}" max="100"></progress>
+        </div>
 
-        <!-- Section contenant les informations du système -->
-        <section>
+        <div class="percpu-box">
+          <span class="percpu-label">Par cœur logique :</span>
+          <code class="percpu-values">{{ percpu_usage }}</code>
+        </div>
+      </section>
 
-            <!-- Titre de la section -->
-            <h2>Système</h2>
+      <!-- Bloc 3 : Orange vif (Bas-Gauche large) — Système -->
+      <section id="system" class="card card-orange">
+        <div class="card-top">
+          <h2>Système</h2>
+          <span class="pill-tag">HOST</span>
+        </div>
+        <div class="system-hero">
+          <div class="kpi-value">{{ uptime_minutes }}<span class="kpi-unit">min</span></div>
+          <p class="kpi-label">Uptime de <strong>{{ hostname }}</strong></p>
+        </div>
+        <ul class="system-specs">
+          <li><span>Machine</span><strong>{{ hostname }}</strong></li>
+          <li><span>OS</span><strong>{{ os_version }}</strong></li>
+          <li><span>Démarrage</span><strong>{{ boot_time }}</strong></li>
+          <li><span>Utilisateurs connectés</span><strong>{{ users_count }}</strong></li>
+          <li><span>Sous-dossiers scannés</span><strong>{{ subfolders_count }}</strong></li>
+        </ul>
+      </section>
 
-            <!-- La balise p permet de créer un paragraphe -->
-            <p>Nom de la machine : {{ machine_name }}</p>
-            <p>Système d'exploitation : {{ operating_system }}</p>
-            <p>Uptime : {{ uptime }}</p>
-            <p>Nombre d'utilisateurs connectés : {{ connected_users }}</p>
+      <!-- Bloc 4 : Vert forêt (Colonne 3 haute) — Analyse de fichiers -->
+      <section id="files" class="card card-green">
+        <div class="card-top">
+          <h2>Fichiers</h2>
+          <span class="card-icon" aria-hidden="true">▤</span>
+        </div>
+        <div class="kpi-value">{{ total_files }}</div>
+        <p class="kpi-label">Total analysé dans <code>{{ watched_dir }}</code> ({{ subfolders_count }} sous-dossiers)</p>
 
-        </section>
+        <!-- Graphique en barres verticales inspiré de la maquette -->
+        <div class="bar-chart" aria-hidden="true">
+          <div class="bar-col">
+            <div class="bar-fill" style="height: calc({{ txt_percent }}% + 8px);"></div>
+            <span>.txt</span>
+          </div>
+          <div class="bar-col">
+            <div class="bar-fill" style="height: calc({{ py_percent }}% + 8px);"></div>
+            <span>.py</span>
+          </div>
+          <div class="bar-col">
+            <div class="bar-fill" style="height: calc({{ pdf_percent }}% + 8px);"></div>
+            <span>.pdf</span>
+          </div>
+          <div class="bar-col">
+            <div class="bar-fill" style="height: calc({{ jpg_percent }}% + 8px);"></div>
+            <span>.jpg</span>
+          </div>
+        </div>
 
+        <ul class="file-list">
+          <li><span>.txt</span><strong>{{ txt_count }} ({{ txt_percent }} %)</strong></li>
+          <li><span>.py</span><strong>{{ py_count }} ({{ py_percent }} %)</strong></li>
+          <li><span>.pdf</span><strong>{{ pdf_count }} ({{ pdf_percent }} %)</strong></li>
+          <li><span>.jpg</span><strong>{{ jpg_count }} ({{ jpg_percent }} %)</strong></li>
+        </ul>
 
-        <!-- Section contenant les informations du processeur -->
-        <section>
+        <div class="deep-extensions-box">
+          <h3>Scan récursif (12 extensions · count / GB)</h3>
+          <ul class="ext-grid">
+            <li><span>.jpg</span><strong>{{ deep_jpg_count }} · {{ size_jpg_gb }} GB</strong></li>
+            <li><span>.pdf</span><strong>{{ deep_pdf_count }} · {{ size_pdf_gb }} GB</strong></li>
+            <li><span>.py</span><strong>{{ deep_py_count }} · {{ size_py_gb }} GB</strong></li>
+            <li><span>.txt</span><strong>{{ deep_txt_count }} · {{ size_txt_gb }} GB</strong></li>
+            <li><span>.js</span><strong>{{ deep_js_count }} · {{ size_js_gb }} GB</strong></li>
+            <li><span>.mp3</span><strong>{{ deep_mp3_count }} · {{ size_mp3_gb }} GB</strong></li>
+            <li><span>.mp4</span><strong>{{ deep_mp4_count }} · {{ size_mp4_gb }} GB</strong></li>
+            <li><span>.docx</span><strong>{{ deep_docx_count }} · {{ size_docx_gb }} GB</strong></li>
+            <li><span>.html</span><strong>{{ deep_html_count }} · {{ size_html_gb }} GB</strong></li>
+            <li><span>.css</span><strong>{{ deep_css_count }} · {{ size_css_gb }} GB</strong></li>
+            <li><span>.png</span><strong>{{ deep_png_count }} · {{ size_png_gb }} GB</strong></li>
+            <li><span>.xlsx</span><strong>{{ deep_xlsx_count }} · {{ size_xlsx_gb }} GB</strong></li>
+          </ul>
+        </div>
+      </section>
 
-            <h2>CPU</h2>
+      <!-- Bloc 5 : Or olive (Colonne 4 haute) — Mémoire RAM -->
+      <section id="memory" class="card card-olive">
+        <div class="card-top">
+          <h2>Mémoire (RAM)</h2>
+          <span class="card-icon" aria-hidden="true">◈</span>
+        </div>
+        <div class="kpi-value">{{ ram_percent }}<span class="kpi-unit">%</span></div>
+        <p class="kpi-label">RAM utilisée : {{ ram_used_gb }} GB / {{ ram_total_gb }} GB</p>
 
-            <p>Nombre de cœurs : {{ cpu_cores }}</p>
-            <p>Fréquence actuelle : {{ cpu_frequency }} MHz</p>
-            <p>Pourcentage d'utilisation : {{ cpu_usage }} %</p>
+        <div class="progress-group">
+          <div class="progress-block">
+            <div class="progress-meta">
+              <span>Occupation RAM</span>
+              <span>{{ ram_percent }} %</span>
+            </div>
+            <progress value="{{ ram_percent }}" max="100"></progress>
+          </div>
+          <div class="progress-block">
+            <div class="progress-meta">
+              <span>Charge CPU</span>
+              <span>{{ cpu_percent }} %</span>
+            </div>
+            <progress value="{{ cpu_percent }}" max="100"></progress>
+          </div>
+        </div>
+      </section>
 
-        </section>
+      <!-- Bloc 6 : Camel / Sable (Bas-Droite large) — Top 3 Processus & Top 3 Fichiers -->
+      <section id="processes" class="card card-tan">
+        <div class="card-top">
+          <h2>Top 3 Processus &amp; Fichiers</h2>
+          <div class="pill-dots" aria-hidden="true">
+            <span class="dot d1"></span>
+            <span class="dot d2"></span>
+            <span class="dot d3"></span>
+            <span class="dot d4"></span>
+            <span class="dot d5"></span>
+            <span class="dot d6"></span>
+          </div>
+        </div>
 
-
-        <!-- Section contenant les informations de la mémoire RAM -->
-        <section>
-
-            <h2>Mémoire</h2>
-
-            <p>RAM totale : {{ total_ram }} GB</p>
-            <p>RAM utilisée : {{ used_ram }} GB</p>
-            <p>Pourcentage d'utilisation : {{ ram_usage }} %</p>
-
-            <!-- Barre de progression de l'utilisation de la RAM -->
-            <!-- value correspond au pourcentage actuel -->
-            <!-- max correspond à la valeur maximale de 100 -->
-            <progress value="{{ ram_usage }}" max="100"></progress>
-
-        </section>
-
-
-        <!-- Section contenant les informations du réseau -->
-        <section>
-
-            <h2>Réseau</h2>
-
-            <p>Adresse IP principale : {{ main_ip_address }}</p>
-
-        </section>
-
-
-        <!-- Section contenant les informations des processus -->
-        <section>
-
-            <h2>Processus</h2>
-
-            <!-- Sous-titre du classement CPU -->
-            <h3>Top 3 des processus CPU</h3>
-
-            <!-- La balise table permet de créer un tableau -->
-            <table>
-
-                <!-- La balise tr permet de créer une ligne -->
-                <!-- La balise th permet de créer une cellule de titre -->
-                <tr>
-                    <th>Nom du processus</th>
-                    <th>Utilisation CPU (%)</th>
-                </tr>
-
-                <!-- La balise td permet de créer une cellule de données -->
-
-                <!-- Premier processus du classement CPU -->
-                <tr>
-                    <td>{{ cpu_process_1 }}</td>
-                    <td>{{ cpu_usage_1 }}</td>
-                </tr>
-
-                <!-- Deuxième processus du classement CPU -->
-                <tr>
-                    <td>{{ cpu_process_2 }}</td>
-                    <td>{{ cpu_usage_2 }}</td>
-                </tr>
-
-                <!-- Troisième processus du classement CPU -->
-                <tr>
-                    <td>{{ cpu_process_3 }}</td>
-                    <td>{{ cpu_usage_3 }}</td>
-                </tr>
-
-            </table>
-
-
-            <!-- Sous-titre du classement RAM -->
-            <h3>Top 3 des processus RAM</h3>
-
-            <!-- Tableau des trois processus consommant le plus de RAM -->
-            <table>
-
-                <!-- Titres des colonnes -->
-                <tr>
-                    <th>Nom du processus</th>
-                    <th>Utilisation RAM (%)</th>
-                </tr>
-
-                <!-- Premier processus du classement RAM -->
-                <tr>
-                    <td>{{ ram_process_1 }}</td>
-                    <td>{{ ram_usage_1 }}</td>
-                </tr>
-
-                <!-- Deuxième processus du classement RAM -->
-                <tr>
-                    <td>{{ ram_process_2 }}</td>
-                    <td>{{ ram_usage_2 }}</td>
-                </tr>
-
-                <!-- Troisième processus du classement RAM -->
-                <tr>
-                    <td>{{ ram_process_3 }}</td>
-                    <td>{{ ram_usage_3 }}</td>
-                </tr>
-
-            </table>
-
-        </section>
-
-
-        <!-- Section contenant les statistiques des fichiers -->
-        <section>
-
-            <h2>Fichiers</h2>
-
-            <!-- Affichage du nombre total de fichiers du dossier -->
-            <p>Nombre total de fichiers : {{ total_files }}</p>
-
-            <!-- Tableau des statistiques par extension -->
-            <table>
-
-                <!-- Titres des colonnes -->
-                <tr>
-                    <th>Extension</th>
-                    <th>Nombre de fichiers</th>
-                    <th>Pourcentage (%)</th>
-                </tr>
-
-                <!-- Nombre et pourcentage des fichiers texte -->
-                <tr>
-                    <td>.txt</td>
-                    <td>{{ txt_count }}</td>
-                    <td>{{ txt_percent }}</td>
-                </tr>
-
-                <!-- Nombre et pourcentage des fichiers Python -->
-                <tr>
-                    <td>.py</td>
-                    <td>{{ py_count }}</td>
-                    <td>{{ py_percent }}</td>
-                </tr>
-
-                <!-- Nombre et pourcentage des fichiers PDF -->
-                <tr>
-                    <td>.pdf</td>
-                    <td>{{ pdf_count }}</td>
-                    <td>{{ pdf_percent }}</td>
-                </tr>
-
-                <!-- Nombre et pourcentage des fichiers JPG -->
-                <tr>
-                    <td>.jpg</td>
-                    <td>{{ jpg_count }}</td>
-                    <td>{{ jpg_percent }}</td>
-                </tr>
-
-            </table>
-
-        </section>
-
+        <div class="process-columns three-cols">
+          <div class="process-col">
+            <h3>Top 3 RAM</h3>
+            <ol>
+              <li>{{ top_ram_1 }}</li>
+              <li>{{ top_ram_2 }}</li>
+              <li>{{ top_ram_3 }}</li>
+            </ol>
+          </div>
+          <div class="process-col">
+            <h3>Top 3 CPU</h3>
+            <ol>
+              <li>{{ top_cpu_1 }}</li>
+              <li>{{ top_cpu_2 }}</li>
+              <li>{{ top_cpu_3 }}</li>
+            </ol>
+          </div>
+          <div class="process-col">
+            <h3>Top 3 Fichiers (GB)</h3>
+            <ol>
+              <li>{{ top_file_1 }}</li>
+              <li>{{ top_file_2 }}</li>
+              <li>{{ top_file_3 }}</li>
+            </ol>
+          </div>
+        </div>
+      </section>
     </main>
 
-
-    <!-- Pied de page contenant les informations de génération -->
     <footer>
-
-        <p>Rapport généré par monitor.py</p>
-        <p>Date et heure de génération : {{ timestamp }}</p>
-
+      <p>Challenge Triple A — Script monitor.py · Auto-refresh 30s</p>
     </footer>
-
+  </div>
 </body>
-
 </html>
